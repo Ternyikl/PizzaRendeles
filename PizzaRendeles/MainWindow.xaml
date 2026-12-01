@@ -1,0 +1,84 @@
+﻿<Window x:Class="PizzaRendeles.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PizzaRendeles"
+        mc:Ignorable="d"
+        Title="Pizza Renelés" Height="500" Width="450">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Pizza Rendelés" Grid.Row="0" Grid.Column="0" Margin="0,0,10,10" FontSize="18" FontWeight="Bold"/>
+
+        <StackPanel x:Name="pizzaRendeles" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+                    <Label Content="Pizza típusa:" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+                    <ListBox x:Name="lbox_pizzak"></ListBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+                    <Label Content="Tészta típusa:" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+                    <ListBox x:Name="lbox_teszta"></ListBox>
+                </StackPanel>
+
+                <Label Content="Pizza mérete:" Grid.Row="2" Grid.Column="0" Margin="0,0,10,10"/>
+                <ComboBox x:Name="cbox_pizzaMeret" Width="100" Height="25" Grid.Row="2" Grid.Column="1" Margin="0,2,10,10" SelectionChanged="pizzaMeret_SelectionChanged" VerticalAlignment="Center" HorizontalAlignment="Left" HorizontalContentAlignment="Left">
+                    <ComboBoxItem>20 cm</ComboBoxItem>
+                    <ComboBoxItem>26 cm</ComboBoxItem>
+                    <ComboBoxItem>32 cm</ComboBoxItem>
+                    <ComboBoxItem>44 cm</ComboBoxItem>
+                    <ComboBoxItem>52 cm</ComboBoxItem>
+                </ComboBox>
+
+                <Label Content="Feltétek:" Grid.Row="3" Grid.Column="0" Margin="0,0,10,10"/>
+                <WrapPanel Grid.Row="3" Grid.Column="1">
+                    <CheckBox x:Name="cb_sajt" Content="Sajt" Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_sonka" Content="Sonka"  Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_gomba" Content="Gomba"  Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_kukorica" Content="Kukorica"  Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_olivabogyo" Content="Oliva Bogyó"  Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_bacon" Content="Bacon"  Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_lilahagyma" Content="Lilahagyma"  Margin="0,0,15,5"/>
+                    <CheckBox x:Name="cb_csirke" Content="Csirke"  Margin="0,0,15,5"/>
+                </WrapPanel>
+
+                <Label Content="Átvétel módja:" Grid.Row="4" Grid.Column="0" Margin="0,0,10,10"/>
+                <StackPanel Grid.Row="4" Grid.Column="1">
+                    <RadioButton x:Name="rb_hazhoz" Content="Házhoz Szállítás" GroupName="Atvetel" IsChecked="True"/>
+                    <RadioButton x:Name="rb_szemelyes" Content="Személyes Átvétel" GroupName="Atvetel"/>
+                </StackPanel>
+
+                <Button Grid.Row="5" Grid.Column="1" x:Name="btn_rendeles" Content="Rendelés" Height="35" Margin="20,10,20,10" Click="btn_rendeles_Click"/>
+            </Grid>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" x:Name="tb_eredmeny"/>
+
+    </Grid>
+</Window>
